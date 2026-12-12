@@ -136,6 +136,15 @@ function Sidebar() {
             Simulated GPS
           </NavLink>
         )}
+        
+        {canViewGPS && (
+          <NavLink
+            to="/fuel-logs"
+            className={navClass}
+          >
+            Fuel &amp; Mileage Log
+          </NavLink>
+        )}
 
         <Link
           to="/"

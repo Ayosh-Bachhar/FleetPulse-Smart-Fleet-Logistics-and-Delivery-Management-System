@@ -11,6 +11,7 @@ from app.models.order import Order
 from app.models.trip import Trip
 from app.models.trip_route import TripRoute
 from app.models.position_update import PositionUpdate
+from app.models.fuel_log import FuelLog
 
 from app.models.shift import Shift
 from app.models.external_api_cache import ExternalApiCache
@@ -37,6 +38,7 @@ async def connect_to_database():
             Trip,
             TripRoute,
             PositionUpdate,
+            FuelLog,
         ],
     )
 
