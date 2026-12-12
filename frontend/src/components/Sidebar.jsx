@@ -64,6 +64,15 @@ function Sidebar() {
           </NavLink>
         )}
 
+        {canAccessOrderIntake && (
+          <NavLink
+            to="/pricing"
+            className={navClass}
+          >
+            Pricing Engine
+          </NavLink>
+        )}
+
        <NavLink
           to="/order-lifecycle"
           className={navClass}

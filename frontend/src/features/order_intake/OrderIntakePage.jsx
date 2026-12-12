@@ -9,6 +9,13 @@ import {
 
 import OrderForm from './OrderForm'
 
+// F8 - Pricing Engine
+import {
+  calculateOrderPrice,
+  getPricingError,
+} from '../pricing_engine/pricingEngineApi'
+import PriceBreakdownPanel from '../pricing_engine/PriceBreakdownPanel'
+
 
 const PAGE_SIZE = 10
 
@@ -24,6 +31,14 @@ function formatDateTime(value) {
   if (!value) return '—'
 
   return new Date(value).toLocaleString()
+}
+
+
+// F8 - Short charge text for the table.
+function formatCharge(price) {
+  if (!price) return 'Not calculated'
+
+  return `${Number(price.total).toFixed(2)} ${price.currency}`
 }
 
 
@@ -53,6 +68,10 @@ function OrderIntakePage() {
   const [success, setSuccess] = useState('')
 
   const [reloadKey, setReloadKey] = useState(0)
+
+  // F8 - Calculating a missing delivery charge.
+  const [pricing, setPricing] = useState(false)
+  const [pricingError, setPricingError] = useState('')
 
 
   useEffect(() => {
@@ -129,9 +148,13 @@ function OrderIntakePage() {
   function handleSaved(order) {
     setCreating(false)
     setSelectedOrder(order)
+    setPricingError(order.pricing_error || '')
 
     setSuccess(
-      `Order ${order.reference_code} placed successfully.`
+      order.price
+        ? `Order ${order.reference_code} placed successfully. `
+          + `Delivery charge: ${formatCharge(order.price)}.`
+        : `Order ${order.reference_code} placed successfully.`
     )
 
     setError('')
@@ -149,6 +172,7 @@ function OrderIntakePage() {
       const order = await getOrder(orderId)
 
       setSelectedOrder(order)
+      setPricingError('')
       setCreating(false)
 
     } catch (err) {
@@ -162,6 +186,41 @@ function OrderIntakePage() {
 
     } finally {
       setLoadingDetails(false)
+    }
+  }
+
+
+  // F8 - For orders placed before F8, or whose charge
+  // could not be calculated when they were placed.
+  async function handleCalculatePrice() {
+    if (!selectedOrder) return
+
+    setPricing(true)
+    setPricingError('')
+
+    try {
+      const result = await calculateOrderPrice(
+        selectedOrder.id
+      )
+
+      setSelectedOrder((previous) => ({
+        ...previous,
+        price: result.price,
+        pricing_error: null,
+      }))
+
+      setReloadKey((previous) => previous + 1)
+
+    } catch (err) {
+      setPricingError(
+        getPricingError(
+          err,
+          'Unable to calculate the delivery charge.'
+        )
+      )
+
+    } finally {
+      setPricing(false)
     }
   }
 
@@ -318,6 +377,7 @@ function OrderIntakePage() {
                 <th>Delivery</th>
                 <th>Weight</th>
                 <th>Rush</th>
+                <th>Charge</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -327,7 +387,7 @@ function OrderIntakePage() {
               {loading ? (
                 <tr>
                   <td
-                    colSpan={isDispatcher ? 8 : 7}
+                    colSpan={isDispatcher ? 9 : 8}
                     className="fleet-empty"
                   >
                     Loading orders...
@@ -336,7 +396,7 @@ function OrderIntakePage() {
               ) : orders.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={isDispatcher ? 8 : 7}
+                    colSpan={isDispatcher ? 9 : 8}
                     className="fleet-empty"
                   >
                     No orders found.
@@ -383,6 +443,10 @@ function OrderIntakePage() {
                       {order.is_rush
                         ? 'Yes'
                         : 'No'}
+                    </td>
+
+                    <td>
+                      {formatCharge(order.price)}
                     </td>
 
                     <td>
@@ -560,6 +624,45 @@ function OrderIntakePage() {
               </strong>
             </div>
           </div>
+
+          {selectedOrder.price ? (
+            <PriceBreakdownPanel
+              price={selectedOrder.price}
+              note="This charge is saved with the order and does not change."
+            />
+          ) : (
+            <div className="price-missing">
+              <div>
+                <strong>Delivery charge not calculated yet</strong>
+
+                <small>
+                  This order was placed before the Pricing
+                  Engine existed, or its charge could not be
+                  calculated at that moment.
+                </small>
+              </div>
+
+              <button
+                type="button"
+                className="button button-primary"
+                onClick={handleCalculatePrice}
+                disabled={pricing}
+              >
+                {pricing
+                  ? 'Calculating...'
+                  : 'Calculate charge'}
+              </button>
+            </div>
+          )}
+
+          {pricingError && (
+            <p
+              className="notice notice-error"
+              role="alert"
+            >
+              {pricingError}
+            </p>
+          )}
 
           <p className="order-form-note">
             Order status updates will be managed by

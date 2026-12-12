@@ -14,6 +14,11 @@ from app.schemas.order_intake_schemas import (
     OrderListResponse,
 )
 
+from app.services.pricing_engine_service import (
+    PricingUnavailableError,
+    price_order,
+    price_to_response,
+)
 
 class OrderNotFoundError(Exception):
     pass
@@ -196,6 +201,9 @@ async def order_to_response(
         public_tracking_uuid=order.public_tracking_uuid,
         created_at=order.created_at,
         updated_at=order.updated_at,
+        price=price_to_response(
+            getattr(order, "price", None)
+        ),
     )
 
 
@@ -229,6 +237,20 @@ async def create_order(
         created_at=datetime.now(timezone.utc),
     )
 
+    # F8 - Calculate the delivery charge before saving.
+    pricing_error = None
+
+    try:
+        new_order.price = await price_order(new_order)
+    except PricingUnavailableError as exc:
+        # The order is still placed. The charge can be
+        # calculated later from the order details.
+        pricing_error = (
+            "The delivery charge could not be "
+            f"calculated yet. {exc}"
+        )
+
+
     try:
         await new_order.insert()
 
@@ -238,10 +260,13 @@ async def create_order(
             "Please try placing the order again."
         ) from exc
 
-    return await order_to_response(
+    response = await order_to_response(
         new_order,
         customer,
     )
+    response.pricing_error = pricing_error
+
+    return response
 
 
 async def list_orders(

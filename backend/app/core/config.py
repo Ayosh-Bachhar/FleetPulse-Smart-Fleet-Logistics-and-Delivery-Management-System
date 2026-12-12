@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     GEOAPIFY_API_KEY: str = ""
     GEOAPIFY_COUNTRY_CODE: str = "bd"
 
+    # F8 - OpenWeather (weather surcharge)
+    OPENWEATHER_API_KEY: str = ""
+    OPENWEATHER_COUNTRY_CODE: str = "bd"
+
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",
         env_file_encoding="utf-8",
