@@ -1,6 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { createDispatch } from './dispatchPlanningApi'
+
+// F7 - the capacity check runs before every dispatch.
+import CapacityCheckPanel from '../capacity_check/CapacityCheckPanel'
+import { checkCapacity } from '../capacity_check/capacityCheckApi'
 
 
 function formatDateTime(value) {
@@ -22,6 +26,14 @@ function DispatchPlanner({
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
+  // F7 result, remembered together with the request
+  // (vehicle + orders) it belongs to.
+  const [capacityCheck, setCapacityCheck] = useState({
+    key: '',
+    result: null,
+    error: '',
+  })
+
 
   const selectedShift = shifts.find(
     (item) => item.id === shiftId
@@ -35,35 +47,75 @@ function DispatchPlanner({
     (item) => item.id === selectedShift?.vehicle_id
   )
 
-  const selectedOrders = orders.filter(
-    (order) => orderIds.includes(order.id)
+  const vehicleId = selectedShift?.vehicle_id || ''
+  const orderKey = orderIds.join(',')
+
+  const requestKey = (
+    vehicleId && orderKey
+      ? `${vehicleId}|${orderKey}`
+      : ''
   )
 
-  const totalWeight = selectedOrders.reduce(
-    (sum, order) => sum + order.weight_kg,
-    0
+
+  // Ask the F7 backend whenever the vehicle or the
+  // selected orders change (short delay while clicking).
+  useEffect(() => {
+    if (!requestKey) return
+
+    const controller = new AbortController()
+
+    const timer = setTimeout(async () => {
+      try {
+        const data = await checkCapacity(
+          {
+            vehicle_id: vehicleId,
+            order_ids: orderKey.split(','),
+          },
+          controller.signal
+        )
+
+        if (!controller.signal.aborted) {
+          setCapacityCheck({
+            key: requestKey,
+            result: data,
+            error: '',
+          })
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          const detail = err.response?.data?.detail
+
+          setCapacityCheck({
+            key: requestKey,
+            result: null,
+            error: (
+              typeof detail === 'string'
+                ? detail
+                : 'Unable to run the capacity check.'
+            ),
+          })
+        }
+      }
+    }, 300)
+
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [requestKey, vehicleId, orderKey])
+
+
+  // Only use a result that belongs to the current selection.
+  const isCurrentCheck = (
+    requestKey !== ''
+    && capacityCheck.key === requestKey
   )
 
-  const totalVolume = selectedOrders.reduce(
-    (sum, order) => sum + order.volume_m3,
-    0
-  )
+  const capacity = isCurrentCheck ? capacityCheck.result : null
+  const capacityError = isCurrentCheck ? capacityCheck.error : ''
+  const capacityLoading = requestKey !== '' && !isCurrentCheck
 
-  const weightExceeded = (
-    selectedVehicle
-    && totalWeight > selectedVehicle.capacity_kg
-  )
-
-  const volumeMissing = (
-    selectedVehicle
-    && selectedVehicle.volume_capacity_m3 == null
-  )
-
-  const volumeExceeded = (
-    selectedVehicle
-    && !volumeMissing
-    && totalVolume > selectedVehicle.volume_capacity_m3
-  )
+  const capacityAccepted = capacity?.accepted === true
 
 
   function toggleOrder(orderId) {
@@ -91,13 +143,9 @@ function DispatchPlanner({
       return
     }
 
-    if (
-      weightExceeded
-      || volumeExceeded
-      || volumeMissing
-    ) {
+    if (!capacityAccepted) {
       setError(
-        'Vehicle capacity is missing or exceeded.'
+        'The capacity check must accept this load first.'
       )
       return
     }
@@ -289,32 +337,14 @@ function DispatchPlanner({
           )}
         </div>
 
-        <div className="dispatch-load-summary">
-          <div>
-            <span>Total selected weight</span>
-
-            <strong>
-              {totalWeight.toFixed(2)} kg
-            </strong>
-          </div>
-
-          <div>
-            <span>Total selected volume</span>
-
-            <strong>
-              {totalVolume.toFixed(3)} m³
-            </strong>
-          </div>
-        </div>
-
-        {(weightExceeded || volumeExceeded || volumeMissing) && (
-          <p
-            className="notice notice-error"
-            role="alert"
-          >
-            The selected vehicle cannot carry this load.
-            Check its capacity in Fleet Management.
-          </p>
+        {/* F7 Capacity check result */}
+        {selectedShift && orderIds.length > 0 && (
+          <CapacityCheckPanel
+            result={capacity}
+            loading={capacityLoading}
+            error={capacityError}
+            showOrders={false}
+          />
         )}
 
         {error && (
@@ -343,9 +373,8 @@ function DispatchPlanner({
               saving
               || shifts.length === 0
               || orders.length === 0
-              || weightExceeded
-              || volumeExceeded
-              || volumeMissing
+              || capacityLoading
+              || !capacityAccepted
             }
           >
             {saving

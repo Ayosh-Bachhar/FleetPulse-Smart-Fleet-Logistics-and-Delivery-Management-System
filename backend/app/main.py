@@ -76,6 +76,10 @@ from app.controllers.fuel_and_mileage_log_controller import (
     router as fuel_and_mileage_log_router,
 )
 
+# F7 - Capacity Check
+from app.controllers.capacity_check_controller import (
+    router as capacity_check_router,
+)
 
 # Configuration and Database
 from app.core.config import settings
@@ -229,5 +233,11 @@ app.include_router(
 # F5 - Fuel and Mileage Log
 app.include_router(
     fuel_and_mileage_log_router,
+    prefix="/api/v1",
+)
+
+# F7 - Capacity Check
+app.include_router(
+    capacity_check_router,
     prefix="/api/v1",
 )

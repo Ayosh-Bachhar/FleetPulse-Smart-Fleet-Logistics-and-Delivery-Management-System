@@ -1,5 +1,4 @@
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal
 from math import isclose
 
 from bson import ObjectId
@@ -26,6 +25,11 @@ from app.schemas.dispatch_planning_schemas import (
 
 from app.services.driver_management_service import (
     is_license_compatible,
+)
+
+from app.services.capacity_check_service import (
+    CapacityCheckError,
+    ensure_load_fits,
 )
 
 
@@ -165,42 +169,13 @@ def validate_dispatch_orders(orders):
 def calculate_dispatch_load(orders, vehicle):
     validate_dispatch_orders(orders)
 
-    if vehicle.volume_capacity_m3 is None:
-        raise DispatchValidationError(
-            "This vehicle has no volume capacity configured. "
-            "Update it through Fleet Management first."
-        )
-
-    weight = sum(
-        (
-            Decimal(str(order.weight_kg))
-            for order in orders
-        ),
-        Decimal("0"),
-    )
-
-    volume = sum(
-        (
-            Decimal(str(order.volume_m3))
-            for order in orders
-        ),
-        Decimal("0"),
-    )
-
-    if weight > Decimal(str(vehicle.capacity_kg)):
-        raise DispatchValidationError(
-            "Total order weight exceeds vehicle capacity."
-        )
-
-    if volume > Decimal(str(vehicle.volume_capacity_m3)):
-        raise DispatchValidationError(
-            "Total order volume exceeds vehicle capacity."
-        )
-
-    return (
-        round(float(weight), 3),
-        round(float(volume), 6),
-    )
+    # F7 owns the capacity rule. The same function runs
+    # behind the Capacity Check panel, so the panel and
+    # dispatch always give the same answer.
+    try:
+        return ensure_load_fits(orders, vehicle)
+    except CapacityCheckError as exc:
+        raise DispatchValidationError(str(exc)) from exc
 
 
 def order_to_response(order):
