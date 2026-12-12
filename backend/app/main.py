@@ -71,6 +71,11 @@ from app.controllers.order_lifecycle_controller import (
     router as order_lifecycle_router,
 )
 
+# F5 - Fuel and Mileage Log
+from app.controllers.fuel_and_mileage_log_controller import (
+    router as fuel_and_mileage_log_router,
+)
+
 
 # Configuration and Database
 from app.core.config import settings
@@ -218,5 +223,11 @@ app.include_router(
 # F9 - Order Lifecycle
 app.include_router(
     order_lifecycle_router,
+    prefix="/api/v1",
+)
+
+# F5 - Fuel and Mileage Log
+app.include_router(
+    fuel_and_mileage_log_router,
     prefix="/api/v1",
 )

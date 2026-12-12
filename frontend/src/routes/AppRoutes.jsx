@@ -26,6 +26,7 @@ import StopSequencingPage from '../features/stop_sequencing/StopSequencingPage'
 import SimulationControlPage from '../features/simulated_gps/SimulationControlPage'
 import OrderIntakePage from '../features/order_intake/OrderIntakePage'
 import OrderLifecyclePage from '../features/order_lifecycle/OrderLifecyclePage'
+import FuelAndMileageLogPage from '../features/fuel_and_mileage_log/FuelAndMileageLogPage'
 
 function LoginRoute() {
   const { user, authLoading } = useAuth()
@@ -165,6 +166,11 @@ function AppRoutes() {
             <Route
               path="/order-lifecycle"
               element={<OrderLifecyclePage />}
+            />
+            
+            <Route
+              path="/fuel-logs"
+              element={<FuelAndMileageLogPage />}
             />
 
           </Route>

@@ -985,6 +985,11 @@
   height: 16px;
 }
 
+/* F5 - stop Fuel used box from stretching (this form only) */
+.fleet-form-grid:has(input[name="fuel_litres"]) {
+  align-items: start;
+}
+
 /* Vehicle maintenance table */
 
 .maintenance-table {
@@ -2547,4 +2552,55 @@
   .lifecycle-progress {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ==========================================
+   F5 - Fuel and Mileage Log
+   ========================================== */
+
+.fuel-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.fuel-summary > div {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.fuel-summary span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.fuel-summary strong {
+  font-size: 18px;
+}
+
+.fuel-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 14px;
+}
+
+.fuel-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.fuel-checkbox input {
+  accent-color: var(--accent);
 }
