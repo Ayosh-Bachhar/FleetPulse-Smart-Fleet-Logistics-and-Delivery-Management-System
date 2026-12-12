@@ -2757,3 +2757,139 @@
   display: grid;
   gap: 16px;
 }
+
+/* ==========================================
+   F8 - Pricing Engine
+   ========================================== */
+
+.price-panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.price-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.price-panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.price-total-badge {
+  padding: 7px 14px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.price-warning {
+  margin: 0;
+  border: 1px solid #f0dcb4;
+  background: #fff7e6;
+  color: #8a5a12;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.price-table th,
+.price-table td {
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.price-table th {
+  display: grid;
+  gap: 3px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.price-table th small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.price-table th small.price-help {
+  font-style: italic;
+}
+
+.price-table td {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price-table tfoot th,
+.price-table tfoot td {
+  border-bottom: none;
+  color: var(--accent-hover);
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.price-formula {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.price-estimate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.price-missing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: #faf7f2;
+}
+
+.price-missing > div {
+  display: grid;
+  gap: 5px;
+}
+
+.price-missing small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pricing-page .order-form-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .pricing-page .order-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

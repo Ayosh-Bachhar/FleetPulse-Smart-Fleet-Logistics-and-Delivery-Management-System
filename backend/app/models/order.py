@@ -5,6 +5,7 @@ from uuid import uuid4
 from beanie import Document, PydanticObjectId
 from pydantic import Field
 from pymongo import ASCENDING, IndexModel
+from app.models.pricing_rules import OrderPrice
 
 
 class OrderStatus(str, Enum):
@@ -67,6 +68,10 @@ class Order(Document):
 
     # F11 assignment. F9 controls order status transitions.
     trip_id: PydanticObjectId | None = None
+
+    # F8 - Delivery charge snapshot. None until priced.
+    # F19/F20 read order.price.total and its lines.
+    price: OrderPrice | None = None
 
     public_tracking_uuid: str = Field(
         default_factory=lambda: str(uuid4())

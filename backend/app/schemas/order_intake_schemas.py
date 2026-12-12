@@ -11,6 +11,9 @@ from pydantic import (
 
 from app.models.order import OrderStatus
 
+from app.schemas.pricing_engine_schemas import (
+    PriceBreakdownResponse,
+)
 
 class OrderCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -115,6 +118,13 @@ class OrderResponse(BaseModel):
 
     created_at: datetime
     updated_at: datetime | None
+
+    # F8 - Delivery charge. None until priced.
+    price: PriceBreakdownResponse | None = None
+
+    # F8 - Only set when an order was placed but its
+    # charge could not be calculated at that moment.
+    pricing_error: str | None = None
 
 
 class OrderListResponse(BaseModel):

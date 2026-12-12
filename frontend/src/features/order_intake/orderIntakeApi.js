@@ -47,6 +47,9 @@ export async function createOrder(orderData) {
       headers: {
         'X-CSRF-Token': csrfToken,
       },
+      // F8 - Placing an order now also calculates
+      // its delivery charge, which can take longer.
+      timeout: 30000,
     }
   )
 

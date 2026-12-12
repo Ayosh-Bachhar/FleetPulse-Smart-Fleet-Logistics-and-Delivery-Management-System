@@ -2,6 +2,13 @@ import { useState } from 'react'
 
 import { createOrder } from './orderIntakeApi'
 
+// F8 - Pricing Engine
+import {
+  getPriceQuote,
+  getPricingError,
+} from '../pricing_engine/pricingEngineApi'
+import PriceBreakdownPanel from '../pricing_engine/PriceBreakdownPanel'
+
 
 const INITIAL_FORM = {
   customer_email: '',
@@ -42,6 +49,10 @@ function OrderForm({
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
+  // F8 - Estimated charge for the current form values.
+  const [quote, setQuote] = useState(null)
+  const [quoting, setQuoting] = useState(false)
+
 
   function handleChange(event) {
     const {
@@ -57,6 +68,17 @@ function OrderForm({
         ? checked
         : value,
     }))
+
+    // F8 - An estimate only belongs to the values
+    // it was made for.
+    if (
+      name === 'pickup_address'
+      || name === 'delivery_address'
+      || name === 'weight_kg'
+      || name === 'is_rush'
+    ) {
+      setQuote(null)
+    }
   }
 
 
@@ -79,6 +101,57 @@ function OrderForm({
   const calculatedVolume = validDimensions
     ? (length * width * height) / 1000000
     : null
+
+
+  // F8 - Ask the Pricing Engine for an estimate.
+  async function handleEstimate() {
+    setError('')
+
+    const pickup = form.pickup_address.trim()
+    const delivery = form.delivery_address.trim()
+    const weight = Number(form.weight_kg)
+
+    if (
+      pickup.length < 5
+      || delivery.length < 5
+      || pickup.toLowerCase() === delivery.toLowerCase()
+    ) {
+      setError(
+        'Enter two different, valid addresses to estimate the charge.'
+      )
+      return
+    }
+
+    if (
+      form.weight_kg === ''
+      || !Number.isFinite(weight)
+      || weight <= 0
+    ) {
+      setError('Enter a valid package weight to estimate the charge.')
+      return
+    }
+
+    setQuoting(true)
+
+    try {
+      const result = await getPriceQuote({
+        pickup_address: pickup,
+        delivery_address: delivery,
+        weight_kg: weight,
+        is_rush: form.is_rush,
+      })
+
+      setQuote(result)
+
+    } catch (err) {
+      setError(
+        getPricingError(err, 'Unable to estimate the charge.')
+      )
+
+    } finally {
+      setQuoting(false)
+    }
+  }
 
 
   async function handleSubmit(event) {
@@ -175,7 +248,8 @@ function OrderForm({
 
           <p>
             Enter pickup, delivery and package details.
-            Volume is calculated automatically.
+            Volume and the delivery charge are
+            calculated automatically.
           </p>
         </div>
       </div>
@@ -350,11 +424,34 @@ function OrderForm({
 
             <small>
               Mark this order as urgent.
-              Any additional fee will be
-              calculated by F8 Pricing Engine.
+              The rush fee is added to the
+              delivery charge.
             </small>
           </span>
         </label>
+
+        <div className="price-estimate">
+          <button
+            type="button"
+            className="button button-outline"
+            onClick={handleEstimate}
+            disabled={quoting || saving}
+          >
+            {quoting
+              ? 'Estimating...'
+              : 'Estimate delivery charge'}
+          </button>
+
+          <small className="order-field-help">
+            The final charge is calculated again
+            and saved when you place the order.
+          </small>
+        </div>
+
+        <PriceBreakdownPanel
+          price={quote}
+          title="Estimated delivery charge"
+        />
 
         <p className="order-form-note">
           New orders start in Placed status.
@@ -375,7 +472,7 @@ function OrderForm({
           <button
             type="submit"
             className="button button-primary"
-            disabled={saving}
+            disabled={saving || quoting}
           >
             {saving
               ? 'Placing order...'
