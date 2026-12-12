@@ -112,6 +112,15 @@ function Sidebar() {
               Dispatch Planning
             </NavLink>
 
+            {user?.role === 'dispatcher' && (
+              <NavLink
+                to="/capacity-check"
+                className={navClass}
+              >
+                Capacity Check
+              </NavLink>
+            )}
+
             <NavLink
               to="/routes"
               className={navClass}

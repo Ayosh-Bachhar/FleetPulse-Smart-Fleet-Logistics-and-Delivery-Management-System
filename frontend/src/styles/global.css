@@ -2604,3 +2604,156 @@
 .fuel-checkbox input {
   accent-color: var(--accent);
 }
+
+/* ==========================================
+   F7 - Capacity Check
+   ========================================== */
+
+.capacity-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.capacity-tabs button {
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.capacity-tabs button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.capacity-panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.capacity-panel.is-accepted {
+  border-color: #cfe5d7;
+}
+
+.capacity-panel.is-rejected {
+  border-color: #f1cac3;
+}
+
+.capacity-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.capacity-panel-header h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.capacity-muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.capacity-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.capacity-badge-accepted {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.capacity-badge-rejected {
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.capacity-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.capacity-meter {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f7f3ed;
+}
+
+.capacity-meter-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.capacity-meter-heading span {
+  color: var(--muted);
+}
+
+.capacity-meter-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.capacity-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--success);
+  transition: width 0.2s ease;
+}
+
+.capacity-meter.is-over .capacity-meter-fill {
+  background: var(--error);
+}
+
+.capacity-meter.is-over .capacity-meter-heading strong {
+  color: var(--error);
+}
+
+.capacity-meter-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.capacity-reasons {
+  margin: 0;
+  padding: 12px 14px 12px 32px;
+  border: 1px solid #f1cac3;
+  border-radius: 10px;
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.capacity-page .fleet-panel {
+  display: grid;
+  gap: 16px;
+}
