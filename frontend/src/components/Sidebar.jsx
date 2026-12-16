@@ -84,6 +84,13 @@ function Sidebar() {
             : 'Order Lifecycle'}
         </NavLink>
 
+        <NavLink
+          to="/delivery-proof"
+          className={navClass}
+        >
+          Delivery Proof
+        </NavLink>
+
         {canManageOperations && (
           <>
             <NavLink

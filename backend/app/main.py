@@ -86,6 +86,11 @@ from app.controllers.pricing_engine_controller import (
     router as pricing_engine_router,
 )
 
+# F10 - Delivery Proof
+from app.controllers.delivery_proof_controller import (
+    router as delivery_proof_router,
+)
+
 # Configuration and Database
 from app.core.config import settings
 
@@ -250,5 +255,11 @@ app.include_router(
 # F8 - Pricing Engine
 app.include_router(
     pricing_engine_router,
+    prefix="/api/v1",
+)
+
+# F10 - Delivery Proof
+app.include_router(
+    delivery_proof_router,
     prefix="/api/v1",
 )

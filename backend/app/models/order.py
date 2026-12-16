@@ -73,6 +73,12 @@ class Order(Document):
     # F19/F20 read order.price.total and its lines.
     price: OrderPrice | None = None
 
+    # F10 - Set together with status "delivered" when
+    # the assigned driver's proof photo is accepted.
+    # F17/F18/F19/F20 read delivered_at.
+    delivered_at: datetime | None = None
+    delivery_proof_id: PydanticObjectId | None = None
+
     public_tracking_uuid: str = Field(
         default_factory=lambda: str(uuid4())
     )
