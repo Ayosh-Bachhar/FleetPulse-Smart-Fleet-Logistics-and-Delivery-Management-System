@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../context/auth'
 
@@ -614,14 +615,23 @@ function OrderLifecyclePage() {
               <p className="lifecycle-note">
                 Delivery completion requires the
                 assigned Driver to submit a photo
-                through F10 Delivery Proof.
+                through{' '}
+                <Link to="/delivery-proof">
+                  Delivery Proof
+                </Link>
+                .
               </p>
             )}
 
           {selectedOrder.status === 'delivered'
             && (
               <p className="lifecycle-note">
-                This order has been delivered.
+                This order has been delivered. The
+                driver's photo is on the{' '}
+                <Link to="/delivery-proof">
+                  Delivery Proof
+                </Link>
+                {' '}page.
               </p>
             )}
 

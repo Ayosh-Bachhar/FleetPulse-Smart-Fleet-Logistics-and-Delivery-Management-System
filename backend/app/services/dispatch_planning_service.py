@@ -32,6 +32,11 @@ from app.services.capacity_check_service import (
     ensure_load_fits,
 )
 
+from app.services.delivery_proof_service import (
+    DeliveryProofConflictError,
+    ensure_trip_orders_delivered,
+)
+
 
 BD_TIMEZONE = timezone(timedelta(hours=6))
 
@@ -566,6 +571,18 @@ async def complete_trip(
                     raise DispatchConflictError(
                         "Only dispatched trips can be completed."
                     )
+
+                # F10 - A trip ends only after every order
+                # on it is Delivered (photo proof accepted).
+                try:
+                    await ensure_trip_orders_delivered(
+                        trip,
+                        session=session,
+                    )
+                except DeliveryProofConflictError as exc:
+                    raise DispatchConflictError(
+                        str(exc)
+                    ) from exc
 
                 now = datetime.now(timezone.utc)
 

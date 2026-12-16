@@ -2893,3 +2893,131 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================
+   F10 - Delivery Proof
+   ========================================== */
+
+.proof-page {
+  display: grid;
+  gap: 24px;
+}
+
+.proof-pending-list {
+  display: grid;
+  gap: 12px;
+}
+
+.proof-pending-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.proof-pending-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.proof-pending-card p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.proof-pending-card .lifecycle-rush {
+  margin-left: 8px;
+}
+
+.proof-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: #faf7f2;
+}
+
+.proof-form-order {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+
+.proof-form-order span {
+  color: var(--muted);
+}
+
+.proof-preview {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.proof-preview img,
+.proof-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.proof-preview figcaption,
+.proof-photo-loading {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.proof-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.proof-details {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.proof-details dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.proof-details dt {
+  color: var(--muted);
+}
+
+.proof-details dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .proof-details {
+    grid-template-columns: 1fr;
+  }
+
+  .proof-form-actions .button,
+  .proof-pending-card .button {
+    width: 100%;
+  }
+}

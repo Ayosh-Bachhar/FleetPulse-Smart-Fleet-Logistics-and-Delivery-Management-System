@@ -29,6 +29,7 @@ import OrderLifecyclePage from '../features/order_lifecycle/OrderLifecyclePage'
 import FuelAndMileageLogPage from '../features/fuel_and_mileage_log/FuelAndMileageLogPage'
 import CapacityCheckPage from '../features/capacity_check/CapacityCheckPage'
 import PricingEnginePage from '../features/pricing_engine/PricingEnginePage'
+import DeliveryProofPage from '../features/delivery_proof/DeliveryProofPage'
 
 function LoginRoute() {
   const { user, authLoading } = useAuth()
@@ -183,6 +184,11 @@ function AppRoutes() {
             <Route
               path="/pricing"
               element={<PricingEnginePage />}
+            />
+
+            <Route
+              path="/delivery-proof"
+              element={<DeliveryProofPage />}
             />
 
           </Route>
