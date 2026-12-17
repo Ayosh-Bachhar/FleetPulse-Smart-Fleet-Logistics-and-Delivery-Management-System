@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -30,6 +31,14 @@ import FuelAndMileageLogPage from '../features/fuel_and_mileage_log/FuelAndMilea
 import CapacityCheckPage from '../features/capacity_check/CapacityCheckPage'
 import PricingEnginePage from '../features/pricing_engine/PricingEnginePage'
 import DeliveryProofPage from '../features/delivery_proof/DeliveryProofPage'
+import EtaPredictionPage from '../features/eta_prediction/EtaPredictionPage'
+
+
+// F16 - Leaflet is large, so the map page is loaded
+// only when it is opened (keeps the main bundle small).
+const MapViewPage = lazy(
+  () => import('../features/map_view/MapViewPage')
+)
 
 function LoginRoute() {
   const { user, authLoading } = useAuth()
@@ -189,6 +198,26 @@ function AppRoutes() {
             <Route
               path="/delivery-proof"
               element={<DeliveryProofPage />}
+            />
+
+            <Route
+              path="/eta"
+              element={<EtaPredictionPage />}
+            />
+
+            <Route
+              path="/map"
+              element={
+                <Suspense
+                  fallback={
+                    <p className="workspace-description">
+                      Loading map...
+                    </p>
+                  }
+                >
+                  <MapViewPage />
+                </Suspense>
+              }
             />
 
           </Route>

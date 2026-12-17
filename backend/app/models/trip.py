@@ -1,15 +1,27 @@
 from datetime import datetime, timezone
 from enum import Enum
+from typing import Literal
 
 from beanie import Document, PydanticObjectId
 from pydantic import Field
 from pymongo import ASCENDING, IndexModel
-
-
 class TripStatus(str, Enum):
     DISPATCHED = "dispatched"
     COMPLETED = "completed"
     CANCELLED = "cancelled"
+
+
+# F15 - ETA states saved on the trip.
+# not_started: simulation has not started yet
+# waiting:     started, but average speed is 0
+# en_route:    moving, ETA is calculated
+# arrived:     the vehicle reached the last stop
+EtaStatus = Literal[
+    "not_started",
+    "waiting",
+    "en_route",
+    "arrived",
+]
 
 
 class Trip(Document):
@@ -39,6 +51,31 @@ class Trip(Document):
         default=None,
         ge=0,
     )
+
+    # F15 - ETA prediction. Updated by the backend
+    # every five seconds while F14 simulates the trip.
+    # F16 highlights is_delayed; F20 reports delays.
+    eta_status: EtaStatus = "not_started"
+    eta_started_at: datetime | None = None
+    planned_arrival_at: datetime | None = None
+    eta_at: datetime | None = None
+
+    eta_remaining_km: float | None = Field(
+        default=None,
+        ge=0,
+    )
+    eta_average_speed_kmh: float | None = Field(
+        default=None,
+        ge=0,
+    )
+
+    # Positive = late, negative = early.
+    eta_delay_minutes: float | None = None
+    is_delayed: bool = False
+
+    arrived_at: datetime | None = None
+    eta_route_calculated_at: datetime | None = None
+    eta_updated_at: datetime | None = None
 
     created_by: PydanticObjectId
 
