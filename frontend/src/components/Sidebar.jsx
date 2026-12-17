@@ -21,6 +21,13 @@ function Sidebar() {
     || user?.role === 'dispatcher'
   )
 
+  // F15 - SRS actors: Dispatcher, Driver, Customer.
+  const canViewEta = (
+    user?.role === 'dispatcher'
+    || user?.role === 'driver'
+    || user?.role === 'customer'
+  )
+
   const navClass = ({ isActive }) =>
     `workspace-navlink ${isActive ? 'is-active' : ''}`
 
@@ -91,6 +98,17 @@ function Sidebar() {
           Delivery Proof
         </NavLink>
 
+        {canViewEta && (
+          <NavLink
+            to="/eta"
+            className={navClass}
+          >
+            {user?.role === 'customer'
+              ? 'Delivery ETA'
+              : 'ETA Prediction'}
+          </NavLink>
+        )}
+
         {canManageOperations && (
           <>
             <NavLink
@@ -159,6 +177,15 @@ function Sidebar() {
             className={navClass}
           >
             Simulated GPS
+          </NavLink>
+        )}
+
+        {canViewGPS && (
+          <NavLink
+            to="/map"
+            className={navClass}
+          >
+            Map View
           </NavLink>
         )}
         

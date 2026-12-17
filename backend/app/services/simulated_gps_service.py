@@ -543,6 +543,16 @@ async def start_simulation(
 
             await position.save()
 
+        # F15 - A journey from the start of the route
+        # sets the planned arrival time.
+        # (Imported here to avoid a circular import.)
+        if position.progress_m == 0:
+            from app.services.eta_prediction_service import (
+                begin_trip_eta,
+            )
+
+            await begin_trip_eta(trip, route, now)
+
         return position_to_response(
             trip,
             route,
@@ -642,6 +652,13 @@ async def reset_simulation(
             position.updated_at = now
 
             await position.save()
+
+        # F15 - Clear the old ETA after a reset.
+        from app.services.eta_prediction_service import (
+            clear_trip_eta,
+        )
+
+        await clear_trip_eta(trip)
 
         return position_to_response(
             trip,

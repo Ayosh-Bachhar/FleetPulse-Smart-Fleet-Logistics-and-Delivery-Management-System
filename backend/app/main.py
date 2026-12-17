@@ -91,6 +91,16 @@ from app.controllers.delivery_proof_controller import (
     router as delivery_proof_router,
 )
 
+# F15 - ETA Prediction
+from app.controllers.eta_prediction_controller import (
+    router as eta_prediction_router,
+)
+
+# F16 - Map View
+from app.controllers.map_view_controller import (
+    router as map_view_router,
+)
+
 # Configuration and Database
 from app.core.config import settings
 
@@ -261,5 +271,17 @@ app.include_router(
 # F10 - Delivery Proof
 app.include_router(
     delivery_proof_router,
+    prefix="/api/v1",
+)
+
+# F15 - ETA Prediction
+app.include_router(
+    eta_prediction_router,
+    prefix="/api/v1",
+)
+
+# F16 - Map View
+app.include_router(
+    map_view_router,
     prefix="/api/v1",
 )

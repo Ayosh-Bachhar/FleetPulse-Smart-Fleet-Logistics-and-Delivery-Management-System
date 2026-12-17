@@ -3021,3 +3021,223 @@
     width: 100%;
   }
 }
+
+/* ==========================================
+   F15 - ETA Prediction
+   ========================================== */
+
+.eta-page {
+  display: grid;
+  gap: 24px;
+}
+
+.eta-table td {
+  white-space: nowrap;
+}
+
+.eta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.eta-badge-not_started {
+  color: #756f67;
+  background: #f1ede6;
+}
+
+.eta-badge-waiting {
+  color: #946217;
+  background: #fff0d3;
+}
+
+.eta-badge-en_route {
+  color: #385d91;
+  background: #e8f0fa;
+}
+
+.eta-badge-arrived {
+  color: #287147;
+  background: #e5f4ea;
+}
+
+.eta-badge-delayed {
+  color: #a34242;
+  background: #f9e7e7;
+}
+
+.fleet-table tbody tr.eta-row-delayed,
+.fleet-table tbody tr.eta-row-delayed:hover {
+  background: #fff0ed;
+}
+
+/* ==========================================
+   F16 - Map View
+   ========================================== */
+
+.map-page {
+  display: grid;
+  gap: 24px;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.map-toolbar .field {
+  flex: 1 1 320px;
+}
+
+.map-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tracking-map {
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-legend-line {
+  display: inline-block;
+  width: 26px;
+  height: 0;
+  border-top: 4px solid #385d91;
+}
+
+.map-legend-line.map-legend-delayed {
+  border-top: 4px dashed #c0392b;
+}
+
+.map-legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #b9b1a6;
+  background: #385d91;
+}
+
+.map-legend-dot.map-legend-delayed {
+  background: #c0392b;
+}
+
+.map-legend-stop {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+/* Leaflet divIcon wrappers: no default white box. */
+.map-stop-icon,
+.map-vehicle-icon {
+  background: transparent;
+  border: none;
+}
+
+.map-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.map-stop-pickup {
+  background: #287147;
+}
+
+.map-stop-delivery {
+  background: #d9822b;
+}
+
+.map-vehicle {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(56, 93, 145, 0.3);
+  background: #385d91;
+}
+
+.map-vehicle-delayed {
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.35);
+  background: #c0392b;
+  animation: map-delayed-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes map-delayed-pulse {
+  50% {
+    box-shadow: 0 0 0 9px rgba(192, 57, 43, 0.15);
+  }
+}
+
+.map-popup {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.map-popup strong {
+  font-size: 13px;
+}
+
+.map-trip-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.map-stop-table td,
+.map-trip-table td {
+  white-space: nowrap;
+}
+
+.fleet-table tbody tr.map-row-selected td {
+  font-weight: 600;
+}
+
+.fleet-table tbody tr.map-row-selected td:first-child {
+  box-shadow: inset 4px 0 0 #385d91;
+}
