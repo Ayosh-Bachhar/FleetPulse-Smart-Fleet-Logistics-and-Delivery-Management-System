@@ -71,6 +71,15 @@ function Sidebar() {
           </NavLink>
         )}
 
+        {user?.role === 'customer' && (
+          <NavLink
+            to="/my-orders"
+            className={navClass}
+          >
+            Order Tracking
+          </NavLink>
+        )}
+
         {canAccessOrderIntake && (
           <NavLink
             to="/pricing"

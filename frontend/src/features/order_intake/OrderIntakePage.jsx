@@ -665,10 +665,19 @@ function OrderIntakePage() {
           )}
 
           <p className="order-form-note">
-            Order status updates will be managed by
-            F9 Order Lifecycle. Public tracking links
-            will be implemented by F17.
+            Public tracking link:{' '}
+            <a
+              className="text-link"
+              href={`/track/${selectedOrder.public_tracking_uuid}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              open tracking page
+            </a>
+            . Anyone with this link can see the order's
+            status and ETA without logging in.
           </p>
+
         </section>
       )}
     </section>
