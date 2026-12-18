@@ -14,6 +14,8 @@ from app.models.position_update import PositionUpdate
 from app.models.fuel_log import FuelLog
 from app.models.pricing_rules import PricingRules
 from app.models.delivery_proof import DeliveryProof
+from app.models.notification import Notification
+from app.models.notification_event import NotificationEvent
 
 from app.models.shift import Shift
 from app.models.external_api_cache import ExternalApiCache
@@ -43,6 +45,8 @@ async def connect_to_database():
             FuelLog,
             PricingRules,
             DeliveryProof,
+            Notification,
+            NotificationEvent,
         ],
     )
 

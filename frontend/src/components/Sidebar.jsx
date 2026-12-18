@@ -107,6 +107,13 @@ function Sidebar() {
           Delivery Proof
         </NavLink>
 
+        <NavLink
+          to="/notifications"
+          className={navClass}
+        >
+          Notifications
+        </NavLink>
+
         {canViewEta && (
           <NavLink
             to="/eta"

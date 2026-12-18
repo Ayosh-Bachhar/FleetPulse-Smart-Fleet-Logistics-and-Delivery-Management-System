@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     OPENWEATHER_API_KEY: str = ""
     OPENWEATHER_COUNTRY_CODE: str = "bd"
 
+    # F18 - Discord webhook (staff alerts)
+    DISCORD_WEBHOOK_URL: str = ""
+
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",
         env_file_encoding="utf-8",

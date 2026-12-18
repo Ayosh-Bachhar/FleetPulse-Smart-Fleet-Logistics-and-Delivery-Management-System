@@ -106,6 +106,11 @@ from app.controllers.public_tracking_controller import (
     router as public_tracking_router,
 )
 
+# F18 - Notifications
+from app.controllers.notifications_controller import (
+    router as notifications_router,
+)
+
 # Configuration and Database
 from app.core.config import settings
 
@@ -294,5 +299,11 @@ app.include_router(
 # F17 - Public Tracking
 app.include_router(
     public_tracking_router,
+    prefix="/api/v1",
+)
+
+# F18 - Notifications
+app.include_router(
+    notifications_router,
     prefix="/api/v1",
 )
