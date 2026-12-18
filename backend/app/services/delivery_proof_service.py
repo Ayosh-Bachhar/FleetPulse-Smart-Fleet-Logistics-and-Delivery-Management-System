@@ -32,6 +32,10 @@ from app.services.order_lifecycle_service import (
     driver_for_user,
 )
 
+# F18 - Notify users when the status changes.
+from app.services.notifications_service import (
+    notify_order_status_change,
+)
 
 # Photos are stored on the server, outside the code.
 # This folder is in .gitignore, so it is created here.
@@ -510,11 +514,18 @@ async def submit_delivery_proof(
         delete_photo_file(path)
         raise
 
-    # F18 (Notifications) will notify the customer,
-    # driver and dispatcher here: the order status has
-    # just changed to Delivered.
-
     updated_order = await Order.get(order.id)
+
+    # F18 - The order is now Delivered. Notify the
+    # customer, driver and dispatchers, and send the
+    # Discord staff alert.
+    await notify_order_status_change(
+        updated_order or order,
+        order.status,
+        OrderStatus.DELIVERED,
+        changed_by=current_user,
+        trip=trip,
+    )
 
     return proof_to_response(proof, updated_order)
 

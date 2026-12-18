@@ -32,6 +32,7 @@ import CapacityCheckPage from '../features/capacity_check/CapacityCheckPage'
 import PricingEnginePage from '../features/pricing_engine/PricingEnginePage'
 import DeliveryProofPage from '../features/delivery_proof/DeliveryProofPage'
 import EtaPredictionPage from '../features/eta_prediction/EtaPredictionPage'
+import NotificationsPage from '../features/notifications/NotificationsPage'
 
 
 // F16 - Leaflet is large, so the map page is loaded
@@ -254,6 +255,11 @@ function AppRoutes() {
                   <MyOrdersPage />
                 </Suspense>
               }
+            />
+
+            <Route
+              path="/notifications"
+              element={<NotificationsPage />}
             />
 
           </Route>

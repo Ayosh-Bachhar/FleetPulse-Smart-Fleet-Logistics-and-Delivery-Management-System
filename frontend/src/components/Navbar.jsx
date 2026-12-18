@@ -1,5 +1,6 @@
 import { useAuth } from '../context/auth'
 import LogoutButton from '../features/accounts/LogoutButton'
+import NotificationBell from '../features/notifications/NotificationBell'
 
 function Navbar() {
   const { user } = useAuth()
@@ -11,6 +12,8 @@ function Navbar() {
       </h2>
 
       <div className="workspace-account">
+        <NotificationBell />
+
         <span className="workspace-account-name">
           {user?.full_name}
         </span>

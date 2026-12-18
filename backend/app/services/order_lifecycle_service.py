@@ -13,6 +13,10 @@ from app.schemas.order_lifecycle_schemas import (
     OrderLifecycleListResponse,
 )
 
+# F18 - Notify users when the status changes.
+from app.services.notifications_service import (
+    notify_order_status_change,
+)
 
 class LifecycleNotFoundError(Exception):
     pass
@@ -446,6 +450,16 @@ async def change_order_status(
 
     updated_order = await Order.get(
         order.id
+    )
+
+    # F18 - Notify the customer, driver and
+    # dispatchers, and send the Discord staff alert.
+    await notify_order_status_change(
+        updated_order or order,
+        order.status,
+        target_status,
+        changed_by=current_user,
+        trip=trip,
     )
 
     return await order_to_lifecycle_response(
