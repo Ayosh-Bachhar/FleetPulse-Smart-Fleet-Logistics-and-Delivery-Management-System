@@ -40,6 +40,23 @@ const MapViewPage = lazy(
   () => import('../features/map_view/MapViewPage')
 )
 
+// F17 - Loaded the same way, so the bundle stays
+// below the 500 kB build warning.
+const PublicTrackingPage = lazy(
+  () => import('../features/public_tracking/PublicTrackingPage')
+)
+const MyOrdersPage = lazy(
+  () => import('../features/public_tracking/MyOrdersPage')
+)
+
+function PageLoading() {
+  return (
+    <p className="workspace-description">
+      Loading page...
+    </p>
+  )
+}
+
 function LoginRoute() {
   const { user, authLoading } = useAuth()
 
@@ -120,6 +137,16 @@ function AppRoutes() {
         <Route
           path="/reset-password"
           element={<ResetPasswordPage />}
+        />
+
+        {/* F17 - Public tracking: no login needed */}
+        <Route
+          path="/track/:trackingId"
+          element={
+            <Suspense fallback={<PageLoading />}>
+              <PublicTrackingPage />
+            </Suspense>
+          }
         />
 
         <Route element={<ProtectedRoute />}>
@@ -216,6 +243,15 @@ function AppRoutes() {
                   }
                 >
                   <MapViewPage />
+                </Suspense>
+              }
+            />
+
+            <Route
+              path="/my-orders"
+              element={
+                <Suspense fallback={<PageLoading />}>
+                  <MyOrdersPage />
                 </Suspense>
               }
             />

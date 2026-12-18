@@ -101,6 +101,11 @@ from app.controllers.map_view_controller import (
     router as map_view_router,
 )
 
+# F17 - Public Tracking
+from app.controllers.public_tracking_controller import (
+    router as public_tracking_router,
+)
+
 # Configuration and Database
 from app.core.config import settings
 
@@ -283,5 +288,11 @@ app.include_router(
 # F16 - Map View
 app.include_router(
     map_view_router,
+    prefix="/api/v1",
+)
+
+# F17 - Public Tracking
+app.include_router(
+    public_tracking_router,
     prefix="/api/v1",
 )

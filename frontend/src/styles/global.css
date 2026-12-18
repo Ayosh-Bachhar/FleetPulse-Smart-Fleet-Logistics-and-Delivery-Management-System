@@ -3241,3 +3241,209 @@
 .fleet-table tbody tr.map-row-selected td:first-child {
   box-shadow: inset 4px 0 0 #385d91;
 }
+
+/* F17 - Public Tracking */
+
+.tracking-container {
+  width: min(100% - 32px, 640px);
+  margin: 42px auto 65px;
+}
+
+.tracking-card .page-title {
+  margin-bottom: 22px;
+}
+
+.tracking-page {
+  display: grid;
+  gap: 24px;
+}
+
+.tracking-info {
+  display: grid;
+  gap: 20px;
+}
+
+.tracking-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tracking-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tracking-reference {
+  font-size: 20px;
+  letter-spacing: 0.3px;
+}
+
+.tracking-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tracking-step {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tracking-step-dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.tracking-step-done .tracking-step-dot {
+  border-color: #287147;
+  background: #e5f4ea;
+  color: #287147;
+}
+
+.tracking-step-current {
+  color: var(--text);
+}
+
+.tracking-step-current .tracking-step-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.tracking-eta {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #faf7f2;
+}
+
+.tracking-eta strong {
+  font-size: 16px;
+}
+
+.tracking-eta-delayed {
+  border-color: #e9c3c3;
+  background: #fff0ed;
+}
+
+.tracking-progress {
+  display: grid;
+  gap: 8px;
+}
+
+.tracking-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tracking-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #f1ede6;
+  overflow: hidden;
+}
+
+.tracking-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.5s ease;
+}
+
+.tracking-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+}
+
+.tracking-details dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tracking-details dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tracking-refresh-note {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tracking-table td {
+  white-space: nowrap;
+}
+
+.tracking-eta-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tracking-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tracking-small-button {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.tracking-row-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tracking-row-button:hover {
+  text-decoration: underline;
+}
+
+.fleet-table tbody tr.tracking-row-selected td {
+  background: #f7f3ed;
+}
+
+@media (max-width: 560px) {
+  .tracking-steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
+  }
+
+  .tracking-details {
+    grid-template-columns: 1fr;
+  }
+}
