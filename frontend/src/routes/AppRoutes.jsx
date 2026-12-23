@@ -50,6 +50,16 @@ const MyOrdersPage = lazy(
   () => import('../features/public_tracking/MyOrdersPage')
 )
 
+// F19 - One dashboard page for all four roles.
+const RoleDashboardPage = lazy(
+  () => import('../features/role_dashboards/RoleDashboardPage')
+)
+
+// F20 - Loaded only when a report is opened.
+const ReportsAndExportPage = lazy(
+  () => import('../features/reports_and_export/ReportsAndExportPage')
+)
+
 function PageLoading() {
   return (
     <p className="workspace-description">
@@ -66,48 +76,6 @@ function LoginRoute() {
   }
 
   return <LoginPage />
-}
-
-
-function DashboardWelcome() {
-  const { user } = useAuth()
-
-  return (
-    <section className="workspace-welcome">
-      <p className="workspace-eyebrow">
-        DASHBOARD
-      </p>
-
-      <h1 className="workspace-heading">
-        Welcome, {user?.full_name}.
-      </h1>
-
-      <p className="workspace-description">
-        Your FleetPulse workspace is ready.
-        Fleet management, driver operations, shift scheduling,
-        and other features are being implemented.
-      </p>
-
-      <div className="workspace-info-card">
-        <h2>Account information</h2>
-
-        <div className="workspace-info-row">
-          <span>Name</span>
-          <strong>{user?.full_name}</strong>
-        </div>
-
-        <div className="workspace-info-row">
-          <span>Email</span>
-          <strong>{user?.email}</strong>
-        </div>
-
-        <div className="workspace-info-row">
-          <span>Role</span>
-          <strong>{user?.role}</strong>
-        </div>
-      </div>
-    </section>
-  )
 }
 
 
@@ -160,7 +128,11 @@ function AppRoutes() {
 
             <Route
               path="/dashboard"
-              element={<DashboardWelcome />}
+              element={
+                <Suspense fallback={<PageLoading />}>
+                  <RoleDashboardPage />
+                </Suspense>
+              }
             />
 
             <Route
@@ -260,6 +232,15 @@ function AppRoutes() {
             <Route
               path="/notifications"
               element={<NotificationsPage />}
+            />
+
+            <Route
+              path="/reports"
+              element={
+                <Suspense fallback={<PageLoading />}>
+                  <ReportsAndExportPage />
+                </Suspense>
+              }
             />
 
           </Route>

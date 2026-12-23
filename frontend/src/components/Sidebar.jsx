@@ -214,6 +214,15 @@ function Sidebar() {
           </NavLink>
         )}
 
+        {canManageOperations && (
+          <NavLink
+            to="/reports"
+            className={navClass}
+          >
+            Reports
+          </NavLink>
+        )}
+
         <Link
           to="/"
           className="workspace-navlink"

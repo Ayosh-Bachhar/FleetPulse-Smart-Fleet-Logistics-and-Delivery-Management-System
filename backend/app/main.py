@@ -111,6 +111,16 @@ from app.controllers.notifications_controller import (
     router as notifications_router,
 )
 
+# F19 - Role Dashboards
+from app.controllers.role_dashboards_controller import (
+    router as role_dashboards_router,
+)
+
+# F20 - Reports and Export
+from app.controllers.reports_and_export_controller import (
+    router as reports_and_export_router,
+)
+
 # Configuration and Database
 from app.core.config import settings
 
@@ -305,5 +315,17 @@ app.include_router(
 # F18 - Notifications
 app.include_router(
     notifications_router,
+    prefix="/api/v1",
+)
+
+# F19 - Role Dashboards
+app.include_router(
+    role_dashboards_router,
+    prefix="/api/v1",
+)
+
+# F20 - Reports and Export
+app.include_router(
+    reports_and_export_router,
     prefix="/api/v1",
 )
