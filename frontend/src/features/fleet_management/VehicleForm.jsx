@@ -96,14 +96,25 @@ function VehicleForm({ vehicle = null, onSaved, onCancel }) {
       onSaved()
     } catch (err) {
       const status = err.response?.status
+      const detail = err.response?.data?.detail
 
       if (status === 409) {
-        setError('A vehicle with this registration already exists.')
-      } else if (status === 422) {
+        setError(
+          typeof detail === 'string'
+            ? detail
+            : 'A vehicle with this registration already exists.'
+        )
+      } 
+      
+      else if (status === 422) {
         setError('Please check the vehicle information.')
-      } else if (status === 403) {
+      } 
+      
+      else if (status === 403) {
         setError('You are not authorized to save vehicles.')
-      } else {
+      } 
+      
+      else {
         setError('Unable to save vehicle. Please try again.')
       }
     } finally {

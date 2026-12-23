@@ -21,7 +21,9 @@ from app.models.shift import Shift
 from app.models.external_api_cache import ExternalApiCache
 
 
-client = AsyncMongoClient(settings.MONGODB_URL)
+# tz_aware: dates come back marked as UTC, so the
+# browser can show them in the user's local time.
+client = AsyncMongoClient(settings.MONGODB_URL, tz_aware=True,)
 
 
 async def connect_to_database():

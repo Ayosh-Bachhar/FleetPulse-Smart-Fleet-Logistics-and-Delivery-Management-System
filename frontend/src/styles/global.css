@@ -3778,3 +3778,9 @@
     flex-wrap: wrap;
   }
 }
+
+/* Wide tables scroll inside their own panel, so the
+   page itself never becomes wider than the screen. */
+.workspace-content > section > * {
+  min-width: 0;
+}

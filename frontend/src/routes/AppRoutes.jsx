@@ -33,6 +33,7 @@ import PricingEnginePage from '../features/pricing_engine/PricingEnginePage'
 import DeliveryProofPage from '../features/delivery_proof/DeliveryProofPage'
 import EtaPredictionPage from '../features/eta_prediction/EtaPredictionPage'
 import NotificationsPage from '../features/notifications/NotificationsPage'
+import NotFoundPage from '../pages/NotFoundPage'
 
 
 // F16 - Leaflet is large, so the map page is loaded
@@ -245,6 +246,12 @@ function AppRoutes() {
 
           </Route>
         </Route>
+
+        {/* Any address that matches no route above */}
+        <Route
+          path="*"
+          element={<NotFoundPage />}
+        />
       </Routes>
     </BrowserRouter>
   )
