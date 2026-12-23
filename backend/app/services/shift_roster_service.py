@@ -5,6 +5,7 @@ from bson import ObjectId
 
 from app.models.shift import Shift, ShiftStatus
 from app.models.driver import Driver, DriverStatus
+from app.models.trip import Trip, TripStatus
 from app.models.vehicle import (
     Vehicle,
     VehicleStatus,
@@ -405,6 +406,22 @@ async def list_shifts(
     )
 
 
+async def ensure_no_active_trip(shift):
+    """A shift is locked while its trip is on the road."""
+
+    active_trip = await Trip.find_one({
+        "shift_id": shift.id,
+        "status": TripStatus.DISPATCHED.value,
+    })
+
+    if active_trip is not None:
+        raise ShiftConflictError(
+            "This shift has a trip on the road. "
+            "Complete or cancel the trip in "
+            "Dispatch Planning first."
+        )
+
+
 async def update_shift(shift_id, data: ShiftUpdate):
     async with _shift_write_lock:
         shift = await get_shift_document(shift_id)
@@ -413,6 +430,8 @@ async def update_shift(shift_id, data: ShiftUpdate):
             raise ShiftTransitionError(
                 "Completed or cancelled shifts cannot be edited."
             )
+
+        await ensure_no_active_trip(shift)
 
         changes = data.model_dump(exclude_unset=True)
 

@@ -4,7 +4,12 @@ import { useAuth } from '../../context/auth'
 import LogoutButton from './LogoutButton'
 
 function LoginPage() {
-  const { user, authLoading, login } = useAuth()
+  const {
+    user,
+    authLoading,
+    sessionExpired,
+    login,
+  } = useAuth()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -90,6 +95,12 @@ function LoginPage() {
                 className="form-stack"
                 onSubmit={handleSubmit}
               >
+                {sessionExpired && !error && (
+                  <p className="notice notice-error" role="status">
+                    Your session has expired. Please log in again.
+                  </p>
+                )}
+
                 <label className="field">
                   Email address
                   <input
