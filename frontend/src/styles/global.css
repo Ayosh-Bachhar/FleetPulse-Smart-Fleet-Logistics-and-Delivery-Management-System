@@ -3559,3 +3559,222 @@
     align-items: flex-start;
   }
 }
+
+/* ==========================================
+   F19 - Role Dashboards
+   ========================================== */
+
+.dashboard-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.stat-card.is-clickable:hover,
+.stat-card.is-clickable:focus-visible {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.stat-card.is-warning {
+  border-color: #e8c6b8;
+  background: var(--accent-soft);
+}
+
+.stat-card-label,
+.stat-card-hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-card-value {
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px;
+}
+
+/* A single panel in the last row uses the full width. */
+.dashboard-columns > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.dashboard-table {
+  min-width: 760px;
+}
+
+.dashboard-table td {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dashboard-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Breakdown bars */
+
+.breakdown-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breakdown-list li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.breakdown-list strong {
+  text-align: right;
+}
+
+.breakdown-track {
+  height: 10px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+}
+
+.breakdown-bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+}
+
+/* Deliveries per day */
+
+.deliveries-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deliveries-chart li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+}
+
+.deliveries-bar {
+  width: 24px;
+  margin-top: 6px;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+}
+
+.deliveries-day {
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Label and value pairs */
+
+.dashboard-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+
+.dashboard-facts dt {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-facts dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+
+/* ==========================================
+   F20 - Reports and Export
+   ========================================== */
+
+.report-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.report-switch,
+.report-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.report-period label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.report-period .form-input {
+  width: 165px;
+}
+
+.report-panel .stat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin-bottom: 22px;
+}
+
+.report-table {
+  min-width: 960px;
+}
+
+.report-table td strong {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .report-panel .fleet-panel-header {
+    flex-wrap: wrap;
+  }
+}
